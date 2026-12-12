@@ -104,7 +104,13 @@ class FerriteSimulatorApp {
     
     this.btnReset.addEventListener('click', () => this.memory.reset());
     this.btnRandomize.addEventListener('click', () => this.memory.randomize());
-    this.btnStep.addEventListener('click', () => this.executeStep());
+    this.btnStep.addEventListener('click', () => {
+      // Guard against double-advance: executeStep is auto-chained via
+      // setTimeout while animating; a click mid-animation must not run it
+      // a second time and skip a step.
+      if (this.isAnimating) return;
+      this.executeStep();
+    });
     this.btnApplyGrid.addEventListener('click', () => this.applyGridConfig());
     this.btnExport.addEventListener('click', () => this.exportState());
     this.btnImport.addEventListener('click', () => this.importFile.click());
@@ -605,8 +611,11 @@ class FerriteSimulatorApp {
       const start = i * wordSize;
       const end = Math.min(start + wordSize, totalBits);
       const wordBits = binary.slice(start, end).padEnd(wordSize, '0');
-      const wordHex = parseInt(wordBits, 2).toString(16).toUpperCase().padStart(Math.ceil(wordSize / 4), '0');
-      const wordDec = parseInt(wordBits, 2);
+      // BigInt: wordSize can reach 60 bits (CDC 6600 preset); parseInt
+      // rounds above 2^53.
+      const wordVal = BigInt(wordBits, 2);
+      const wordHex = wordVal.toString(16).toUpperCase().padStart(Math.ceil(wordSize / 4), '0');
+      const wordDec = wordVal;
       
       const item = document.createElement('div');
       item.className = 'word-item';

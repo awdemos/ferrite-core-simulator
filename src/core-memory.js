@@ -232,7 +232,9 @@ class FerriteCoreMemory {
   }
   
   toDecimal() {
-    return parseInt(this.toBinaryString(), 2);
+    // BigInt: a 16x16 grid is 256 bits; parseInt silently rounds above 2^53.
+    // The 0b prefix is required — BigInt("111...") would parse as decimal.
+    return BigInt('0b' + this.toBinaryString()).toString(10);
   }
   
   isValidAddress(x, y) {
