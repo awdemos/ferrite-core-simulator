@@ -168,15 +168,15 @@
           <div class="memory-display">
             <div class="memory-row editable">
               <span class="label">Binary:</span>
-              <input type="text" id="binary-input" class="value-input" pattern="[01]*" placeholder="Enter binary...">
+              <input type="text" id="binary-input" class="value-input" pattern="[01]*" placeholder="Enter binary..." aria-label="Binary value">
             </div>
             <div class="memory-row editable">
               <span class="label">Hex:</span>
-              <input type="text" id="hex-input" class="value-input" placeholder="Enter hex...">
+              <input type="text" id="hex-input" class="value-input" placeholder="Enter hex..." aria-label="Hexadecimal value">
             </div>
             <div class="memory-row editable">
               <span class="label">Decimal:</span>
-              <input type="text" id="decimal-input" class="value-input" placeholder="Enter decimal...">
+              <input type="text" id="decimal-input" class="value-input" placeholder="Enter decimal..." aria-label="Decimal value">
             </div>
           </div>
           <div class="word-display">
@@ -193,7 +193,7 @@
             <input type="file" id="import-file" accept=".json" class="hidden">
           </div>
           <div class="io-display">
-            <textarea id="io-textarea" placeholder="Paste JSON here or click Export to generate..."></textarea>
+            <textarea id="io-textarea" placeholder="Paste JSON here or click Export to generate..." aria-label="Import or export JSON"></textarea>
           </div>
         </div>
 
