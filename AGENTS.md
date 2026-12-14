@@ -66,3 +66,7 @@ docker push ghcr.io/awdemos/ferrite-core-simulator:latest
 - The canvas uses device-pixel-ratio scaling; test on both standard and HiDPI displays.
 - Color themes are stored in exported JSON; changing default colors may break imported states.
 - The Dockerfile copies only `index.html`, `style.css`, and `src/`; add new top-level assets explicitly.
+
+## CI policy
+
+Never use GitHub Actions in this project. Do not create or commit `.github/workflows/` files, ever. If automation is needed, run it locally.
